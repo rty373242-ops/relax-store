@@ -1,0 +1,6 @@
+{
+  "name": "Relax Store",
+  "description": "الموقع الرسمي لمتجر ريلاكس ستور (Relax Store) - المتجر التقني الفاخر للهواتف الذكية والإكسسوارات والساعات والخدمات التقنية المتقدمة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

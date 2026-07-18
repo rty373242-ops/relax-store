@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ID validation helper
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+    
+    match /orders/{orderId} {
+      allow create: if isValidId(orderId) 
+        && request.resource.data.customerName is string 
+        && request.resource.data.customerName.size() <= 100
+        && request.resource.data.customerPhone is string
+        && request.resource.data.customerPhone.size() <= 30;
+      
+      allow get: if true; // Any customer can look up their specific order by ID
+      allow list, update, delete: if true; // Admin panel management operations
+    }
+    
+    match /bookings/{bookingId} {
+      allow create: if isValidId(bookingId)
+        && request.resource.data.clientName is string
+        && request.resource.data.clientName.size() <= 100
+        && request.resource.data.clientPhone is string
+        && request.resource.data.clientPhone.size() <= 30;
+        
+      allow get: if true; // Any customer can check their booking status by ID
+      allow list, update, delete: if true; // Admin panel management operations
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "entities": {
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase order from the cart",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique order ID like RS-20260815-000001" },
+        "customerName": { "type": "string", "maxLength": 100 },
+        "customerPhone": { "type": "string", "maxLength": 30 },
+        "customerEmail": { "type": "string", "maxLength": 100 },
+        "customerAddress": { "type": "string", "maxLength": 300 },
+        "paymentMethod": { "type": "string", "maxLength": 50 },
+        "totalPrice": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "reviewing", "confirmed", "preparing", "shipped", "delivered", "cancelled"] },
+        "adminNotes": { "type": "string", "maxLength": 500 },
+        "shippingInfo": {
+          "type": "object",
+          "properties": {
+            "driverName": { "type": "string", "maxLength": 100 },
+            "driverPhone": { "type": "string", "maxLength": 30 },
+            "destination": { "type": "string", "maxLength": 300 },
+            "eta": { "type": "string", "maxLength": 100 }
+          }
+        },
+        "items": { "type": "array" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "customerName", "customerPhone", "paymentMethod", "totalPrice", "status"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Technical maintenance or programming service appointment",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "clientName": { "type": "string", "maxLength": 100 },
+        "clientPhone": { "type": "string", "maxLength": 30 },
+        "deviceModel": { "type": "string", "maxLength": 100 },
+        "serviceName": { "type": "string", "maxLength": 100 },
+        "problemDescription": { "type": "string", "maxLength": 500 },
+        "preferredDate": { "type": "string" },
+        "preferredTime": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "completed", "cancelled"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["clientName", "clientPhone", "serviceName", "status"]
+    }
+  },
+  "firestore": {
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Purchase orders placed by customers"
+    },
+    "/bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Maintenance appointments booked by customers"
+    }
+  }
+}
